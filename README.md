@@ -2,13 +2,18 @@
 
 An AI-powered music recommendation application that detects facial emotions and recommends music based on the detected emotion.
 
+
 ## Project Status
 
 - **Current Version:** MVP Version 1
 - **Development Status:** In Progress
-- **Current Backend Progress:** Step 14 — Recommendation Logic implementation in progress; recommendation service committed and pushed to GitHub
-- **Next Backend Milestone:** Step 14 — Complete recommendation logic validation and documentation
-- **Frontend Integration:** Not started yet
+- **Current Backend Progress:** Step 16 — Emotion Prediction API implemented and tested
+- **Completed Backend Milestones:** Steps 0–16
+- **Step 14:** Recommendation Logic implemented, tested, committed, and pushed; README documentation completed
+- **Step 15:** MobileNetV2 Model Integration completed
+- **Step 16:** Emotion Prediction API implemented and tested
+- **Next Backend Milestone:** Step 17 — Recommendation API
+- **Frontend API Integration:** Not started yet
 
 ---
 
@@ -73,10 +78,13 @@ React Recommendation UI
 - HTTP Bearer authentication
 - Role-based authorization
 
+
 ### AI / Machine Learning
-- TensorFlow
+- TensorFlow 2.20.0
 - Keras
 - MobileNetV2
+- Pillow
+- NumPy
 - OpenCV
 
 ### Development and Testing
@@ -395,9 +403,9 @@ Both endpoints require a valid Supabase access token.
 - [x] Step 11 — Music Data and Songs API
 - [x] Step 12 — Favorites and Playlist APIs
 - [x] Step 13 — Listening History API
-- [ ] Step 14 — Recommendation Logic (final validation and review pending)
-- [ ] Step 15 — MobileNetV2 Model Integration
-- [ ] Step 16 — Emotion Prediction API
+- [x] Step 14 — Recommendation Logic (implemented, tested, committed, and pushed; README documentation completed)
+- [x] Step 15 — MobileNetV2 Model Integration
+- [x] Step 16 — Emotion Prediction API
 - [ ] Step 17 — Recommendation API
 - [ ] Step 18 — Complete Backend Flow
 - [ ] Step 19 — Validation and Error Handling
@@ -453,26 +461,26 @@ Music-App/
 ├── README.md
 ├── .gitignore
 ├── frontend/
-    ├── public/
-    ├── src/
-    │   ├── assets/
-    │   ├── components/
-    |   |   ├── Button.jsx
-    |   |   ├── Navbar.jsx
-    |   |   ├── SongCard.jsx
-    |   |   └── MoodCard.jsx
-    │   ├── layouts/
-    │   ├── pages/
-    |   |   ├── SignIn.jsx
-    |   |   └── SignUp.jsx
-    │   ├── services/
-    │   ├── App.jsx
-    │   ├── App.css
-    │   ├── index.css
-    │   └── main.jsx
-    ├── package.json
-    ├── package-lock.json
-    └── vite.config.js
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   │   ├── Button.jsx
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── SongCard.jsx
+│   │   │   └── MoodCard.jsx
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   │   ├── SignIn.jsx
+│   │   │   └── SignUp.jsx
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.js
 └── backend/
     ├── .env
     ├── .env.example
@@ -493,6 +501,7 @@ Music-App/
         │   ├── favorites.py
         │   ├── playlists.py
         │   ├── playlist_songs.py
+        │   ├── emotion.py
         │   └── listening_history.py
         ├── core/
         │   ├── __init__.py
@@ -517,14 +526,18 @@ Music-App/
         │   ├── playlist_song.py
         │   ├── recommendation.py
         │   └── listening_history.py
-        └── services/
-            ├── __init__.py
-            ├── user_service.py
-            ├── song_service.py
-            ├── favorite_service.py
-            ├── playlist_service.py
-            ├── playlist_song_service.py
-            └── listening_history_service.py
+        ├── services/
+        │   ├── __init__.py
+        │   ├── user_service.py
+        │   ├── song_service.py
+        │   ├── favorite_service.py
+        │   ├── playlist_service.py
+        │   ├── playlist_song_service.py
+        │   ├── listening_history_service.py
+        │   ├── recommendation_service.py
+        │   └── emotion_service.py
+        └── ml_models/
+            └── emotion_67_model.h5
 ```
 
 **Notes:**
@@ -653,6 +666,7 @@ Playlist endpoints require authentication and enforce playlist ownership.
 
 Returns the authenticated user's listening-history entries, ordered by `played_at` in descending order.
 
+
 ### Record Listening History
 
 - **Method:** `POST`
@@ -683,6 +697,56 @@ Validation and error behavior:
 - Each playback can create a separate history entry.
 
 ---
+
+## Emotion Prediction API
+
+### Predict Emotion from Image
+
+- **Method:** `POST`
+- **Endpoint:** `/emotions/predict`
+- **Authentication:** Not currently required
+- **Content-Type:** `multipart/form-data`
+- **Success status:** `200 OK`
+
+The endpoint accepts an uploaded image and predicts the facial emotion using the trained MobileNetV2-based emotion classification model.
+
+#### Supported Emotion Classes
+
+- Angry
+- Happy
+- Neutral
+- Sad
+- Surprise
+
+#### Model Details
+
+- **Model file:** `emotion_67_model.h5`
+- **Input shape:** `224 × 224 × 3`
+- **Input format:** RGB image
+- **Output:** Predicted emotion, confidence score, and individual emotion scores
+
+#### Example Response
+
+```json
+{
+  "emotion": "Sad",
+  "confidence": 0.3826,
+  "scores": {
+    "Angry": 0.3211,
+    "Happy": 0.0385,
+    "Neutral": 0.2326,
+    "Sad": 0.3826,
+    "Surprise": 0.0252
+  }
+}
+```
+
+#### Validation and Error Handling
+
+- Non-image file returns `400 Bad Request`.
+- Empty image returns `400 Bad Request`.
+- Invalid image data returns `400 Bad Request`.
+- Prediction failure returns `500 Internal Server Error`.
 
 # Authentication Flow
 
@@ -785,19 +849,16 @@ The GitHub repository is the shared source of truth for the project.
 
 # Current Next Task
 
-## Backend — Step 14: Recommendation Logic
+## Backend — Step 17: Recommendation API
 
-**Previous milestone:** Step 13 — Listening History API — completed, tested, committed, and pushed to GitHub `master`.
+**Previous milestones:**
+- Step 14 — Recommendation Logic: implemented, tested, committed, and pushed to GitHub `master`. README documentation update completed.
+- Step 15 — MobileNetV2 Model Integration: completed.
+- Step 16 — Emotion Prediction API: implemented and tested.
 
-**Current progress:** Recommendation service implemented, tested, committed, and pushed to GitHub `master`. README progress documentation is being updated.
+**Current progress:** The backend can predict facial emotions from uploaded images and return the predicted emotion, confidence score, and individual emotion scores. The recommendation logic is also implemented and tested.
 
-**Remaining work:**
-- Complete additional edge-case and fallback behavior tests.
-- Perform a final review of recommendation logic.
-- Finish README updates and verify the changes.
-- Commit and push the README updates.
-
-**Next milestone:** Step 15 — MobileNetV2 Model Integration.
+**Next milestone:** Step 17 — Recommendation API.
 
 **Development rules:**
 - Continue from the existing project; do not recreate the backend setup.
