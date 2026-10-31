@@ -7,12 +7,10 @@ An AI-powered music recommendation application that detects facial emotions and 
 
 - **Current Version:** MVP Version 1
 - **Development Status:** In Progress
-- **Current Backend Progress:** Step 16 — Emotion Prediction API implemented and tested
-- **Completed Backend Milestones:** Steps 0–16
-- **Step 14:** Recommendation Logic implemented, tested, committed, and pushed; README documentation completed
-- **Step 15:** MobileNetV2 Model Integration completed
-- **Step 16:** Emotion Prediction API implemented and tested
-- **Next Backend Milestone:** Step 17 — Recommendation API
+- **Current Backend Progress:** Step 17 — Recommendation API implemented and tested
+- **Completed Backend Milestones:** Steps 0–17
+- **Step 17:** Recommendation API implemented, authenticated, tested, and verified
+- **Next Backend Milestone:** Step 18 — Complete Backend Flow
 - **Frontend API Integration:** Not started yet
 
 ---
