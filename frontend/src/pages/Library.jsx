@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import Button from '../components/Button'
 import SongCard from '../components/SongCard'
 
-function Library({ songs }) {
+function Library({ songs, favoriteSongs, onPlay, onToggleFavorite }) {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedMood, setSelectedMood] = useState('All')
   const [selectedGenre, setSelectedGenre] = useState('All')
@@ -145,7 +145,11 @@ function Library({ songs }) {
               artist={song.artist}
               mood={song.mood}
               artwork={song.artwork}
-              onPlay={() => console.log('Selected song:', song.title)}
+              isFavorite={favoriteSongs.some(
+                (favorite) => favorite.title === song.title,
+              )}
+              onToggleFavorite={() => onToggleFavorite(song)}
+              onPlay={() => onPlay(song)}
             />
           ))}
         </div>

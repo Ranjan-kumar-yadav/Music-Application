@@ -1,8 +1,8 @@
 
 import SongCard from '../components/SongCard'
 
-function Favorites({ songs = [], onToggleFavorite }) {
-  return (
+function Favorites({ songs = [], onToggleFavorite, onPlay }) {
+    return (
     <section className="mx-auto min-h-screen max-w-7xl px-6 py-12 text-white">
       <p className="text-sm font-semibold uppercase tracking-widest text-green-400">
         YOUR PERSONAL COLLECTION
@@ -27,7 +27,8 @@ function Favorites({ songs = [], onToggleFavorite }) {
               artwork={song.artwork}
               isFavorite={true}
               onToggleFavorite={() => onToggleFavorite(song)}
-              onPlay={() => console.log('Selected song:', song.title)}
+              onPlay={() => onPlay(song)}
+              
             />
           ))}
         </div>

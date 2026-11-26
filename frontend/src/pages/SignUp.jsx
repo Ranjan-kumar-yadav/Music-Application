@@ -1,33 +1,45 @@
 
 import { useState } from 'react'
+import { Link } from 'react-router'
 import Button from '../components/Button'
 
-function SignUp({ onSignIn }) {
+function SignUp() {
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+  const [passwordError, setPasswordError] = useState('')
+  const [feedback, setFeedback] = useState(null)
+
+  function clearFeedback() {
+    setPasswordError('')
+    setFeedback(null)
+  }
 
   function handleSubmit(event) {
     event.preventDefault()
+    clearFeedback()
 
     const formData = new FormData(event.currentTarget)
     const password = formData.get('password')
     const confirmPassword = formData.get('confirmPassword')
 
     if (password !== confirmPassword) {
-      alert('Passwords do not match. Please try again.')
+      setPasswordError('Passwords do not match. Please check both fields.')
       return
     }
 
-    console.log('Sign up form submitted')
+    setFeedback({
+      type: 'success',
+      message: 'Demo sign-up submitted. No account was created.',
+    })
   }
 
   return (
     <main className="flex min-h-screen bg-[#0b0f0d] text-white">
       {/* Branding panel */}
       <section className="relative hidden flex-1 flex-col justify-between overflow-hidden border-r border-white/10 bg-gradient-to-br from-[#14251a] via-[#0d1510] to-[#0b0f0d] p-10 lg:flex xl:p-16">
-        <a href="/" className="text-3xl font-bold tracking-tight">
+        <Link to="/" className="text-3xl font-bold tracking-tight">
           Renix<span className="text-green-400">.</span>
-        </a>
+        </Link>
 
         <div className="relative z-10 max-w-xl">
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-green-400">
@@ -68,9 +80,9 @@ function SignUp({ onSignIn }) {
       {/* Sign up form */}
       <section className="flex w-full items-center justify-center px-5 py-10 sm:px-8 lg:w-[520px] lg:flex-none xl:w-[600px]">
         <div className="w-full max-w-md">
-          <a href="/" className="mb-8 inline-block text-3xl font-bold lg:hidden">
+          <Link to="/" className="mb-8 inline-block text-3xl font-bold lg:hidden">
             Renix<span className="text-green-400">.</span>
-          </a>
+          </Link>
 
           <div className="mb-7">
             <p className="text-sm font-semibold uppercase tracking-widest text-green-400">
@@ -98,6 +110,7 @@ function SignUp({ onSignIn }) {
                 autoComplete="name"
                 placeholder="Enter your full name"
                 required
+                onChange={clearFeedback}
                 className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-base text-white outline-none transition placeholder:text-gray-600 focus:border-green-400 focus:ring-2 focus:ring-green-400/10"
               />
             </div>
@@ -113,6 +126,7 @@ function SignUp({ onSignIn }) {
                 autoComplete="email"
                 placeholder="you@example.com"
                 required
+                onChange={clearFeedback}
                 className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-base text-white outline-none transition placeholder:text-gray-600 focus:border-green-400 focus:ring-2 focus:ring-green-400/10"
               />
             </div>
@@ -130,6 +144,7 @@ function SignUp({ onSignIn }) {
                   placeholder="Create a password"
                   minLength={8}
                   required
+                  onChange={clearFeedback}
                   className="min-w-0 flex-1 bg-transparent px-4 py-3.5 text-base text-white outline-none placeholder:text-gray-600"
                 />
                 <button
@@ -159,6 +174,9 @@ function SignUp({ onSignIn }) {
                   placeholder="Enter your password again"
                   minLength={8}
                   required
+                  aria-invalid={Boolean(passwordError)}
+                  aria-describedby={passwordError ? 'confirmPassword-error' : undefined}
+                  onChange={clearFeedback}
                   className="min-w-0 flex-1 bg-transparent px-4 py-3.5 text-base text-white outline-none placeholder:text-gray-600"
                 />
                 <button
@@ -170,6 +188,15 @@ function SignUp({ onSignIn }) {
                   {showConfirmPassword ? 'Hide' : 'Show'}
                 </button>
               </div>
+              {passwordError && (
+                <p
+                  id="confirmPassword-error"
+                  role="alert"
+                  className="mt-2 text-sm text-red-300"
+                >
+                  {passwordError}
+                </p>
+              )}
             </div>
 
             <div className="flex items-start gap-3 pt-1">
@@ -178,6 +205,7 @@ function SignUp({ onSignIn }) {
                 name="terms"
                 type="checkbox"
                 required
+                onChange={clearFeedback}
                 className="mt-1 h-4 w-4 accent-green-400"
               />
               <label htmlFor="terms" className="text-sm leading-5 text-gray-400">
@@ -190,18 +218,24 @@ function SignUp({ onSignIn }) {
             </Button>
           </form>
 
+          {feedback && (
+            <p
+              role="status"
+              aria-live="polite"
+              className="mt-4 rounded-xl border border-green-400/20 bg-green-400/5 px-4 py-3 text-sm text-green-300"
+            >
+              {feedback.message}
+            </p>
+          )}
+
           <p className="mt-6 text-center text-sm text-gray-400">
             Already have an account?{' '}
-            <a
-  href="#signin"
-  onClick={(event) => {
-    event.preventDefault()
-    onSignIn()
-  }}
-  className="font-semibold text-green-400 transition hover:text-green-300"
->
-  Sign in
-</a>
+            <Link
+              to="/signin"
+              className="font-semibold text-green-400 transition hover:text-green-300"
+            >
+              Sign in
+            </Link>
           </p>
         </div>
       </section>

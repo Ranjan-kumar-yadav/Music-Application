@@ -1,22 +1,32 @@
 
 import { useState } from 'react'
+import { Link } from 'react-router'
 import Button from '../components/Button'
 
 function SignIn() {
   const [showPassword, setShowPassword] = useState(false)
+  const [feedback, setFeedback] = useState(null)
+
+  function clearFeedback() {
+    setFeedback(null)
+  }
 
   function handleSubmit(event) {
     event.preventDefault()
-    console.log('Sign in form submitted')
+    clearFeedback()
+    setFeedback({
+      type: 'success',
+      message: 'Demo sign-in submitted. No real account was checked.',
+    })
   }
 
   return (
     <main className="flex min-h-screen bg-[#0b0f0d] text-white">
       {/* Branding panel */}
       <section className="relative hidden flex-1 flex-col justify-between overflow-hidden border-r border-white/10 bg-gradient-to-br from-[#14251a] via-[#0d1510] to-[#0b0f0d] p-10 lg:flex xl:p-16">
-        <a href="/" className="text-3xl font-bold tracking-tight">
+        <Link to="/" className="text-3xl font-bold tracking-tight">
           Renix<span className="text-green-400">.</span>
-        </a>
+        </Link>
 
         <div className="relative z-10 max-w-xl">
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-green-400">
@@ -57,9 +67,9 @@ function SignIn() {
       {/* Sign in form */}
       <section className="flex w-full items-center justify-center px-5 py-10 sm:px-8 lg:w-[520px] lg:flex-none xl:w-[600px]">
         <div className="w-full max-w-md">
-          <a href="/" className="mb-12 inline-block text-3xl font-bold lg:hidden">
+          <Link to="/" className="mb-12 inline-block text-3xl font-bold lg:hidden">
             Renix<span className="text-green-400">.</span>
-          </a>
+          </Link>
 
           <div className="mb-8">
             <p className="text-sm font-semibold uppercase tracking-widest text-green-400">
@@ -91,6 +101,7 @@ function SignIn() {
                 autoComplete="email"
                 placeholder="you@example.com"
                 required
+                onChange={clearFeedback}
                 className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-base text-white outline-none transition placeholder:text-gray-600 focus:border-green-400 focus:ring-2 focus:ring-green-400/10"
               />
             </div>
@@ -106,7 +117,13 @@ function SignIn() {
 
                 <button
                   type="button"
-                  onClick={() => console.log('Forgot password selected')}
+                  onClick={() =>
+                    setFeedback({
+                      type: 'info',
+                      message:
+                        'Password reset is unavailable in this frontend demo.',
+                    })
+                  }
                   className="text-sm text-green-400 transition hover:text-green-300"
                 >
                   Forgot password?
@@ -121,6 +138,7 @@ function SignIn() {
                   autoComplete="current-password"
                   placeholder="Enter your password"
                   required
+                  onChange={clearFeedback}
                   className="min-w-0 flex-1 bg-transparent px-4 py-3.5 text-base text-white outline-none placeholder:text-gray-600"
                 />
 
@@ -140,6 +158,7 @@ function SignIn() {
                 id="remember"
                 name="remember"
                 type="checkbox"
+                onChange={clearFeedback}
                 className="mt-1 h-4 w-4 accent-green-400"
               />
 
@@ -153,14 +172,28 @@ function SignIn() {
             </Button>
           </form>
 
+          {feedback && (
+            <p
+              role="status"
+              aria-live="polite"
+              className={`mt-4 rounded-xl border px-4 py-3 text-sm ${
+                feedback.type === 'success'
+                  ? 'border-green-400/20 bg-green-400/5 text-green-300'
+                  : 'border-white/10 bg-white/[0.04] text-gray-300'
+              }`}
+            >
+              {feedback.message}
+            </p>
+          )}
+
           <p className="mt-8 text-center text-sm text-gray-400">
             Don't have an account?{' '}
-            <a
-              href="/signup"
+            <Link
+              to="/signup"
               className="font-semibold text-green-400 transition hover:text-green-300"
             >
               Create account
-            </a>
+            </Link>
           </p>
 
           <p className="mt-10 text-center text-xs leading-5 text-gray-600">
