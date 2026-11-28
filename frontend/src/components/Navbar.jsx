@@ -13,6 +13,8 @@ function Navbar({ currentPage }) {
     { label: 'Playlists', page: 'playlists', to: '/playlists' },
     { label: 'Listening History', page: 'history', to: '/history' },
     { label: 'Profile', page: 'profile', to: '/profile' },
+    { label: 'Emotion Detection', page: 'emotion', to: '/emotion' },
+    { label: 'Recommendations', page: 'recommendations', to: '/recommendations' },
   ]
 
   return (
@@ -22,13 +24,13 @@ function Navbar({ currentPage }) {
           Renix<span className="text-green-400">.</span>
         </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-8 xl:flex">
           {navLinks.map((link) => (
             <NavLink
               key={link.page}
               to={link.to}
               aria-current={currentPage === link.page ? 'page' : undefined}
-              className={`text-sm transition hover:text-green-400 ${
+              className={`whitespace-nowrap text-sm transition hover:text-green-400 ${
                 currentPage === link.page
                   ? 'font-semibold text-green-400'
                   : 'text-gray-400'
@@ -49,7 +51,7 @@ function Navbar({ currentPage }) {
 
           <button
             type="button"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-green-400/50 hover:text-green-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-green-400/50 hover:text-green-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 xl:hidden"
             aria-label={
               isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
             }
@@ -86,7 +88,7 @@ function Navbar({ currentPage }) {
 
       <div
         id="mobile-navigation"
-        className={`${isMobileMenuOpen ? 'block' : 'hidden'} border-t border-white/10 px-6 py-3 md:hidden`}
+        className={`${isMobileMenuOpen ? 'block' : 'hidden'} border-t border-white/10 px-6 py-3 xl:hidden`}
       >
         <div className="mx-auto flex max-w-7xl flex-col">
           {navLinks.map((link) => (
@@ -95,7 +97,7 @@ function Navbar({ currentPage }) {
               to={link.to}
               aria-current={currentPage === link.page ? 'page' : undefined}
               onClick={() => setIsMobileMenuOpen(false)}
-              className={`rounded-lg px-3 py-3 text-sm transition hover:bg-white/5 hover:text-green-400 ${
+              className={`whitespace-nowrap rounded-lg px-3 py-3 text-sm transition hover:bg-white/5 hover:text-green-400 ${
                 currentPage === link.page
                   ? 'font-semibold text-green-400'
                   : 'text-gray-300'
@@ -111,4 +113,7 @@ function Navbar({ currentPage }) {
 }
 
 export default Navbar
+
+
+
 

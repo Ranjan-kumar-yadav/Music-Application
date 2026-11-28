@@ -14,6 +14,8 @@ import ListeningHistory from './pages/ListeningHistory'
 import Playlists from './pages/Playlists'
 import NotFound from './pages/NotFound'
 import Profile from './pages/Profile'
+import EmotionDetection from './pages/EmotionDetection'
+import Recommendations from './pages/Recommendations'
 
 const pageForPath = {
   '/': 'home',
@@ -23,6 +25,8 @@ const pageForPath = {
   '/playlists': 'playlists',
   '/history': 'history',
   '/profile': 'profile',
+  '/emotion': 'emotion',
+  '/recommendations': 'recommendations',
   '/signin': 'signin',
   '/signup': 'signup',
 }
@@ -382,6 +386,19 @@ function App() {
       )}
 
 
+      {currentPage === 'recommendations' && (
+        <Recommendations
+          songs={songs}
+          favoriteSongs={favoriteSongs}
+          playSong={playSong}
+          toggleFavorite={toggleFavorite}
+        />
+      )}
+
+      {currentPage === 'emotion' && (
+        <EmotionDetection />
+      )}
+
       {currentPage === 'history' && (
         <ListeningHistory songs={listeningHistory} onPlay={playSong} />
       )}
@@ -665,6 +682,8 @@ function App() {
       <Route path="/playlists" element={renderPage('playlists')} />
       <Route path="/history" element={renderPage('history')} />
       <Route path="/profile" element={renderPage('profile')} />
+      <Route path="/emotion" element={renderPage('emotion')} />
+      <Route path="/recommendations" element={renderPage('recommendations')} />
       <Route path="/signin" element={<SignIn />} />
       <Route path="/signup" element={<SignUp />} />
       <Route path="*" element={<NotFound />} />
@@ -673,6 +692,8 @@ function App() {
 }
 
 export default App
+
+
 
 
 
