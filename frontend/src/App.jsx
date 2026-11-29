@@ -16,6 +16,7 @@ import NotFound from './pages/NotFound'
 import Profile from './pages/Profile'
 import EmotionDetection from './pages/EmotionDetection'
 import Recommendations from './pages/Recommendations'
+import AdminDashboard from './pages/AdminDashboard'
 
 const pageForPath = {
   '/': 'home',
@@ -27,6 +28,7 @@ const pageForPath = {
   '/profile': 'profile',
   '/emotion': 'emotion',
   '/recommendations': 'recommendations',
+  '/admin': 'admin',
   '/signin': 'signin',
   '/signup': 'signup',
 }
@@ -376,6 +378,17 @@ function App() {
         />
       )}
 
+      {currentPage === 'admin' && (
+        <AdminDashboard
+          songs={songs}
+          favoriteSongs={favoriteSongs}
+          playlists={playlists}
+          listeningHistory={listeningHistory}
+          currentSong={currentSong}
+          isPlaying={isPlaying}
+        />
+      )}
+
       {currentPage === 'profile' && (
         <Profile
           favoriteSongs={favoriteSongs}
@@ -684,6 +697,7 @@ function App() {
       <Route path="/profile" element={renderPage('profile')} />
       <Route path="/emotion" element={renderPage('emotion')} />
       <Route path="/recommendations" element={renderPage('recommendations')} />
+      <Route path="/admin" element={renderPage('admin')} />
       <Route path="/signin" element={<SignIn />} />
       <Route path="/signup" element={<SignUp />} />
       <Route path="*" element={<NotFound />} />
@@ -692,6 +706,7 @@ function App() {
 }
 
 export default App
+
 
 
 
