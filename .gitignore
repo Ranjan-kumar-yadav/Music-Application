@@ -1,4 +1,3 @@
-@"
 # Python virtual environment
 backend/.venv/
 
@@ -21,8 +20,6 @@ firebase_password.txt
 # OS files
 .DS_Store
 Thumbs.db
-"@ | Set-Content ".gitignore"
-
 
 # Temporary authentication testing files
 backend/test_supabase_auth.py

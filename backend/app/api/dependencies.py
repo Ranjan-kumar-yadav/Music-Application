@@ -44,23 +44,29 @@ def get_current_admin(
         Depends(get_db),
     ],
 ):
-    user_id = UUID(current_user["sub"])
-
-    user = get_user_by_id(
+     try:
+          user_id = UUID(current_user["sub"])
+     except (ValueError, TypeError):
+         raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid access token: user ID is invalid",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+     user = get_user_by_id(
         db=db,
         user_id=user_id,
     )
 
-    if user is None:
-        raise HTTPException(
+     if user is None:
+         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="User profile not found",
         )
 
-    if user.role != "admin":
-        raise HTTPException(
+     if user.role != "admin":
+         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Admin access required",
         )
 
-    return user
+     return user
